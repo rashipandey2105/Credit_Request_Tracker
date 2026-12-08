@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Request Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Credit Request Dashboard</h1>
+
+<form action="/dashboard" method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by client name or request number..."
+        value="{{ search_term }}"
+    >
+
+    <select name="status">
+
+        <option value="All"
+        {% if status_filter == "All" %}selected{% endif %}>
+            All Statuses
+        </option>
+
+        <option value="Logged"
+        {% if status_filter == "Logged" %}selected{% endif %}>
+            Logged
+        </option>
+
+        <option value="Under Review"
+        {% if status_filter == "Under Review" %}selected{% endif %}>
+            Under Review
+        </option>
+
+        <option value="Root Cause Identified"
+        {% if status_filter == "Root Cause Identified" %}selected{% endif %}>
+            Root Cause Identified
+        </option>
+
+        <option value="Resolution Proposed"
+        {% if status_filter == "Resolution Proposed" %}selected{% endif %}>
+            Resolution Proposed
+        </option>
+
+        <option value="Approved"
+        {% if status_filter == "Approved" %}selected{% endif %}>
+            Approved
+        </option>
+
+        <option value="Completed"
+        {% if status_filter == "Completed" %}selected{% endif %}>
+            Completed
+        </option>
+
+    </select>
+
+    <button type="submit">Search / Filter</button>
+
+    <a href="/dashboard">Reset</a>
+
+</form>
+
+
+
+
+<box border radius="lg" padding={3} gap={3}>
+  
+  <box border radius="md" padding={2} gap={2}>
+    <text color="secondary" size="xs"></text>
+    <box border radius="md" padding={2}>
+      <row align="center" gap={2}>
+        <icon name="search" color="secondary"/>
+        <text color="secondary" size="sm"></text>
+      </row>
+    </box>
+    <box border radius="md" padding={2}>
+      <row align="center" justify="between">
+        
+        <icon name="chevron-down" color="secondary"/>
+      </row>
+    </box>
+    <row align="center" gap={2}>
+      <badge color="info"></badge>
+      <text color="secondary" size="sm"></text>
+    </row>
+  </box>
+  <caption></caption>
+</box>
+
+    <div>
+        <div>
+            <h3>Total Credit Requests</h3>
+            <h2>{{ stats.total }}</h2>
+        </div>
+
+        <div>
+            <h3>Logged Requests</h3>
+            <h2>{{ stats.logged }}</h2>
+        </div>
+
+        <div>
+            <h3>Under Review Requests</h3>
+            <h2>{{ stats.under_review }}</h2>
+        </div>
+
+        <div>
+            <h3>Completed Requests</h3>
+            <h2>{{ stats.completed }}</h2>
+        </div>
+    </div>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if requests %}
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>S. No.</th>
+            <th>Request Number</th>
+            <th>Client Name</th>
+            <th>Amount</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Update Status</th>
+            <th>Delete Request</th>
+        </tr>
+{% for record in requests %}
+
+<tr>
+    <td>{{ loop.index }}</td>
+
+            <td>{{ record[1] }}</td>
+            <td>{{ record[2] }}</td>
+            <td>{{ record[3] }}</td>
+            <td>{{ record[4] }}</td>
+            <td>{{ record[5] }}</td>
+
+            <td>
+                <form action="/update_status/{{ record[0] }}" method="POST">
+
+                    <select name="status">
+
+                        <option value="Logged"
+                        {% if record[5] == "Logged" %}selected{% endif %}>
+                            Logged
+                        </option>
+
+                        <option value="Under Review"
+                        {% if record[5] == "Under Review" %}selected{% endif %}>
+                            Under Review
+                        </option>
+
+                        <option value="Root Cause Identified"
+                        {% if record[5] == "Root Cause Identified" %}selected{% endif %}>
+                            Root Cause Identified
+                        </option>
+
+                        <option value="Resolution Proposed"
+                        {% if record[5] == "Resolution Proposed" %}selected{% endif %}>
+                            Resolution Proposed
+                        </option>
+
+                        <option value="Approved"
+                        {% if record[5] == "Approved" %}selected{% endif %}>
+                            Approved
+                        </option>
+
+                        <option value="Completed"
+                        {% if record[5] == "Completed" %}selected{% endif %}>
+                            Completed
+                        </option>
+
+                    </select>
+
+                    <button type="submit">Update</button>
+
+                </form>
+            </td>
+
+<td>
+    <form action="/delete_request/{{ record[0] }}" method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this credit request?');">
+
+        <button type="submit">Delete</button>
+
+    </form>
+</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>No credit requests found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Submit Another Request</a>
+
+</body>
+</html>
