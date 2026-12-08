@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Credit Request Tracker</title>
+</head>
+
+<body>
+
+    <h1>Credit Request Tracker</h1>
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+    <form method="POST">
+
+        <label>Client Name:</label>
+        <input
+            type="text"
+            name="client_name"
+            placeholder="Enter client name"
+            required
+        >
+
+        <br><br>
+
+        <label>Credit Amount:</label>
+        <input
+            type="number"
+            name="amount"
+            placeholder="Enter credit amount"
+            min="1"
+            required
+        >
+
+        <br><br>
+
+        <label>Reason for Credit:</label>
+        <input
+            type="text"
+            name="reason"
+            placeholder="Enter reason for credit"
+            reuired
+        >
+
+        <br><br>
+
+        <button type="submit">Submit Request</button>
+
+    </form>
+
+</body>
+</html>
